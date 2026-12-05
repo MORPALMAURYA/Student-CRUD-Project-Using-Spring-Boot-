@@ -15,4 +15,6 @@ public interface StudentService {
     StudentEntity getStudentById(Long id);
 
     void deleteStudent(Long id);
+
+    StudentEntity updateStudentPartial(Long id, StudentEntity studentEntity);
 }

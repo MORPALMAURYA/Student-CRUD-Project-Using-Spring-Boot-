@@ -37,4 +37,24 @@ public class StudentServiceImp implements StudentService{
 
         studentRepositoty.deleteById(id);
     }
+
+    @Override
+    public StudentEntity updateStudentPartial(Long id, StudentEntity studentEntity) {
+        StudentEntity studentEntity1 = studentRepositoty.findById(id)
+                .orElseThrow(() -> new RuntimeException("Student not found"));
+
+        if (studentEntity.getName() != null) {
+            studentEntity1.setName(studentEntity.getName());
+        }
+
+        if (studentEntity.getCity() != null) {
+            studentEntity1.setCity(studentEntity.getCity());
+        }
+
+        if (studentEntity.getCollege() != null) {
+            studentEntity1.setCollege(studentEntity.getCollege());
+        }
+
+        return studentRepositoty.save(studentEntity1);
+    }
 }
